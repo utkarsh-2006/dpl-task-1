@@ -93,9 +93,13 @@ Read this first. It covers the task, the code, what has been tried and what each
 | v4 | `dpl-task1-fraud-v4.ipynb` (= v3 + one cell) → `submission.csv` (copies in `v4\`) | rank(ip) + amount tail (top 10% only) + 0.3·weak (account_age, not VERIFIED_PLUS, region_mismatch) | 0.588 | pending |
 | v4b | same → `submission_v4b.csv` | rank(ip) + amount tail | 0.582 | pending |
 | v4c | same → `submission_v4c.csv` | v3b + 0.5·weak | 0.585 | pending |
+| v5 | `dpl-task1-fraud-v5.ipynb` (= v4 + one cell) → `submission_v5.csv`; submission.csv is still v4 | v4 with ip → rank(ip + usr_ip_dev), usr_ip_dev = ip − user's prior mean ip (causal) | 0.5915 | pending |
+| v5b | same notebook → `submission_v5b.csv` | v5 with amount tail from top 15% and 0.5·weak (leans a bit more on amount: risky if amount is the poison) | 0.598 | pending |
 
 - `d:\dpl\submission.csv` currently holds the **v1** output.
-- Submissions used 2026-12-05: 6 (v1, 3 probes, v3, v3b). Finals currently selected: v3b + v3.
+| **final combo** | `dpl-task1-final.ipynb` (= v5 + combo cell) → `submission.csv` | average rank of v4, v4b, v5, v5b | 0.5908 | **0.588696** (Kaggle notebookf213e9ea67 v11). Best so far |
+
+- Submissions used 2026-12-05: 7 (v1, 3 probes, v3, v3b, final combo). Finals: **final combo + v3b**.
 - **Submissions used:** 4 of 15 today (v1 and the 3 probes). The probes were uploaded as CSVs, so they are **not** valid finals.
 - **Plan for finals:** select **v3 and v3b**, both submitted through the v3 notebook. They are not on Kaggle yet: the user still needs to import, Save Version, and submit.
 - **Other teams on public:** 0.549 and 0.533. The realistic final target is about 0.55–0.57.
