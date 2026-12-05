@@ -105,6 +105,14 @@ Read this first. It covers the task, the code, what has been tried and what each
 - **Other teams on public:** 0.549 and 0.533. The realistic final target is about 0.55–0.57.
 
 - 2026-12-05 pairwise segment screen (exp8): every stable high-risk cell is "amount top decile & X"; no new independent signal. Users' first transaction is slightly low-risk (weak). Data looks exhausted beyond IP + amount tail + weak profile block.
+- 2026-12-05 more research, none beat the final combo on time folds (0.5908):
+  - user-novelty features (exp12/13): new channel/region/device for user ~0.50–0.52; `hour_dev` 0.529; `usr_ip_z` 0.555; `amt_ratio_chan` 0.595. Adding them to the combo: ±0.0005 (noise).
+  - poison hunt (exp14): Poisson scan of 2,351 one/two-way train cells. No suspiciously-low-fraud cell survives Bonferroni (no evidence of fraud→legit flips). The excess-fraud cells are all "amount top quintile" (strongest with region_mismatch=1: 100 frauds vs 56 expected).
+  - amount×region_mismatch gating (exp15): inconsistent between halves; gating the tail on mismatch lowers folds (0.5875).
+  - isolation forest (label-free, exp16): 0.52. Not useful.
+  - **poison-removed probe** (`dpl-task1-final.ipynb` last cell → `submission_clean.csv`; submission.csv is still the combo): combo with amount tail zeroed where region_mismatch=1 and region_mismatch dropped from the weak block. Time folds 0.5405 (scored on poisoned labels, so a drop is expected); rank corr with combo 0.905. Public result decides: ≥ 0.62 → poison hypothesis confirmed, make it a final; < 0.56 → the pattern is real fraud, keep the combo.
+  - **clean probe public = 0.540038** (Kaggle v12): the poison hypothesis is wrong; amount tail × region_mismatch is real fraud on test. Time folds tracked public well (clean 0.5405→0.540, combo 0.5908→0.5887).
+  - exp17: 81-point grid around v5b (tail threshold, tail weight, weak weight, mismatch boost) is a flat plateau at 0.598; v5b is already at the top. Next submit: `submission_v5b.csv` (v12 output).
 - Validate any output file with `python research\check_sub.py d:\dpl <csv>`.
 
 ## 7. Open questions
